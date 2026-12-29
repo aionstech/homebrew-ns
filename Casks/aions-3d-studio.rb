@@ -14,7 +14,7 @@ cask "aions-3d-studio" do
 
   caveats <<~EOS
     Before first launch, run this command in Terminal:
-      sh "#{staged_path}/AIONS 3D Studio/Setup.command"
+      sh "$(brew --repository aionstech/ns)/setup-studio.sh"
     Setup installs PyTorch and dependencies in ~/.local/share/aions/point-e-v1.
     First generation downloads about 2.24 GB of models.
   EOS

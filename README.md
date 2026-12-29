@@ -29,7 +29,7 @@ Launch from Applications after installation. The apps are unsigned. macOS may re
 Run this additional command before opening Studio.
 
 ```sh
-sh "$(brew --caskroom)/aions-3d-studio/1.0/AIONS 3D Studio/Setup.command"
+sh "$(brew --repository aionstech/ns)/setup-studio.sh"
 ```
 
 Setup installs PyTorch and other Python packages under `~/.local/share/aions/point-e-v1`. Allow several GB of disk space. The first generation downloads approximately 2.24 GB to `~/.cache/aions/point-e`. This edition uses Point-E for text or image input and exports GLB or PLY.
