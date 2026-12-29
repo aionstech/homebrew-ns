@@ -1,0 +1,27 @@
+name: Mac installation
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - run: brew tap aionstech/ns
+      - run: |
+          for cask in "$(brew --repository aionstech/ns)"/Casks/*.rb; do
+            brew install --cask "aionstech/ns/$(basename "$cask" .rb)"
+          done
+      - run: |
+          python3.11 -c 'import tkinter'
+          for cmd in ffmpeg ffprobe deno yt-dlp 7zz; do command -v "$cmd"; done
+          sh "$(brew --caskroom)/aions-3d-studio/1.0/AIONS 3D Studio/Setup.command"
+          for name in "AIONS 3D Studio" ARar "TS to MP4" "Video Resizer" "YouTube Downloader"; do
+            "/Applications/$name.app/Contents/MacOS/launch" &
+            pid=$!
+            sleep 8
+            kill -0 "$pid"
+            kill "$pid"
+          done
